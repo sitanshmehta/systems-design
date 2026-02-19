@@ -8,9 +8,19 @@ struct Location
     int row;
 };
 
+struct Function
+{
+    std::string function_name;
+};
+
+struct Formula
+{
+    std::variant<Location, int, Function> form;
+};
+
 struct Val
 {
-    std::variant<std::monostate, std::string, Location> val;
+    std::variant<std::monostate, std::string, Formula> val;
 };
 
 class Cell
