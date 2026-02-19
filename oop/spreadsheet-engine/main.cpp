@@ -2,6 +2,8 @@
 #include <vector>
 #include <variant>
 
+struct Val;
+
 struct Location
 {
     char col;
@@ -11,16 +13,18 @@ struct Location
 struct Function
 {
     std::string function_name;
+    Val *args;
+    Val *function_return;
 };
 
-struct Formula
+struct Expression
 {
-    std::variant<Location, int, Function> form;
+    std::vector<std::variant<Location, int, Function>> form;
 };
 
 struct Val
 {
-    std::variant<std::monostate, std::string, Formula> val;
+    std::variant<std::monostate, std::string, Expression> val;
 };
 
 class Cell
@@ -44,7 +48,7 @@ private:
     Location location;
     Val val;
     // where is this cell used
-    std::vector<Cell> dependents; // do we need this?
+    std::vector<Cell> dependents;
     // cells this cell uses
     std::vector<Cell> dependencies;
 };
