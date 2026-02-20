@@ -1,6 +1,7 @@
 #include <string>
 #include <vector>
 #include <variant>
+#include "expression.h"
 
 struct Val;
 
@@ -10,21 +11,9 @@ struct Location
     int row;
 };
 
-struct Function
-{
-    std::string function_name;
-    Val *args;
-    Val *function_return;
-};
-
-struct Expression
-{
-    std::vector<std::variant<Location, int, Function>> form;
-};
-
 struct Val
 {
-    std::variant<std::monostate, std::string, Expression> val;
+    std::variant<std::monostate, std::string> val;
 };
 
 class Cell
@@ -47,6 +36,7 @@ public:
 private:
     Location location;
     Val val;
+    Expression expression;
     // where is this cell used
     std::vector<Cell> dependents;
     // cells this cell uses
